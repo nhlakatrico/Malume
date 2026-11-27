@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cuban Technology Cave | Child Monitoring</title>
+        <link rel="stylesheet" href="src/css/style.css">
+    </head>
+
+<body>
+    <header class="header">
+        <div class="company">
+            <h2>CUBAN TECHNOLOGY CAVE</h2>
+            <p>Scholar Transport Monitoring System</p>
+        </div>
+
+        <div class="user-info" id="profileHeader"></div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h3>MAIN MENU</h3>
+
+            <button onclick="showSection('dashboard')">Dashboard</button>
+            <button onclick="showSection('children')">Registered Children</button>
+            <button onclick="showSection('vehicles')">Transport Vehicles</button>
+            <button onclick="showSection('monitoring')">Live Monitoring</button>
+            <button onclick="showSection('notifications')">Notifications</button>
+        </aside>
+
+        <main class="content">
+
+            <section id="dashboard">
+                <h1>Monitoring Dashboard</h1>
+                <p>Welcome to your scholar transport management system.</p>
+
+                <div class="cards">
+                    <div class="card">
+                        <h3>Registered Children</h3>
+                        <p id="childCount">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Registered Vehicles</h3>
+                        <p id="vehicleCount">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Children on Transport</h3>
+                        <p id="onboardCount">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Notifications</h3>
+                        <p id="notificationCount">0</p>
+                    </div>
+                </div>
+
+                <h2>System Overview</h2>
+                <p>
+                    This dashboard will help administrators manage children,
+                    smartbands, transport vehicles, and journey notifications.
+                </p>
+            </section>
+
+            <section id="children" class="hidden">
+                <h1>Registered Children</h1>
+
+                <form id="childForm">
+                    <input id="childName" type="text"
+                        placeholder="Child's full name" required>
+
+                    <input id="smartbandId" type="text"
+                        placeholder="Smartband ID" required>
+
+                    <input id="assignedVehicle" type="text"
+                        placeholder="Vehicle registration" required>
+
+                    <button type="submit">Register Child</button>
+                    
+                </form>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Child Name</th>
+                                <th>Smartband ID</th>
+                                <th>Vehicle</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="childrenTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="vehicles" class="hidden">
+                <h1>Transport Vehicles</h1>
+                <p>Vehicle management will be added in the next stage.</p>
+            </section>
+
+            <section id="monitoring" class="hidden">
+                <h1>Child Monitoring</h1>
+                <p id="monitoringMessage">
+                    No live hardware connection has been configured.
+                </p>
+                <p>
+                    Live boarding, arrival, and GPS updates will require
+                    a connected backend and monitoring hardware.
+                </p>
+            </section>
+
+            <section id="notifications" class="hidden">
+                <h1>Notifications</h1>
+                <ul id="notificationList">
+                    <li>No notifications yet.</li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Cuban Technology Cave (Pty) Ltd.</p>
+    </footer>
+
+    <script src="src/javascript/App.js" type="module"></script>
+
+</body> </html>
